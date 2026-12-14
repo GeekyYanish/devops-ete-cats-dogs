@@ -1,0 +1,59 @@
+
+name: Cats vs Dogs CI-CD
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  build-test-deploy:
+    runs-on: self-hosted
+
+    env:
+      IMAGE: ${{ secrets.DOCKER_USERNAME }}/cats-vs-dogs
+      TAG: ${{ github.sha }}
+
+    steps:
+      - name: Checkout Source Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Build Application
+        run: npm run build
+
+      - name: Run Automated Tests
+        run: npm test
+
+      - name: Login to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKER_USERNAME }}
+          password: ${{ secrets.DOCKER_TOKEN }}
+
+      - name: Build Docker Image
+        run: docker build -t "$IMAGE:$TAG" .
+
+      - name: Publish Docker Image
+        run: docker push "$IMAGE:$TAG"
+
+      - name: Deploy to Kubernetes
+        run: |
+          kubectl set image deployment/cats-vs-dogs \
+          cats-vs-dogs="$IMAGE:$TAG"
+
+      - name: Verify Deployment
+        run: |
+          kubectl rollout status deployment/cats-vs-dogs
+          kubectl get deployments
+          kubectl get pods
+          kubectl get deployment cats-vs-dogs \
+          -o jsonpath='{.spec.template.spec.containers[0].image}'

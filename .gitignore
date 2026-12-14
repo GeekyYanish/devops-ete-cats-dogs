@@ -1,3 +1,5 @@
 node_modules/
 .env
 k8s/secret.yaml
+actions-runner/
+.DS_Store

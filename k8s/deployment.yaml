@@ -19,7 +19,7 @@ spec:
     spec:
       containers:
         - name: cats-vs-dogs
-          image: hypergemini/cats-vs-dogs:v2
+          image: hypergemini/cats-vs-dogs:v1
           ports:
             - containerPort: 3000
           resources:

@@ -5,7 +5,7 @@ const os = require("os");
 
 const app = express();
 const PORT = 3000;
-const VERSION = "v2";
+const VERSION = "v3";
 
 app.use(express.static(path.join(__dirname, "public")));
 
