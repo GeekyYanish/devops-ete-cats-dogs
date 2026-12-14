@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: cats-dogs-config
+data:
+  APP_ENV: "production"
+  APP_NAME: "Cats vs Dogs"
+  LOG_LEVEL: "info"

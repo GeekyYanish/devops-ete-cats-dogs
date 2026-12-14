@@ -1,0 +1,11 @@
+replicaCount: 4
+
+image:
+  repository: hypergemini/cats-vs-dogs
+  tag: v2
+
+service:
+  port: 80
+
+config:
+  appEnv: production
