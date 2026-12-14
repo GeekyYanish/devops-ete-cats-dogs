@@ -5,7 +5,7 @@ const os = require("os");
 
 const app = express();
 const PORT = 3000;
-const VERSION = "v3";
+const VERSION = "v4";
 
 app.use(express.static(path.join(__dirname, "public")));
 
@@ -71,7 +71,7 @@ app.get("/", async (req, res) => {
             THE ULTIMATE PET SHOWDOWN
           </span>
 
-          <h1>Cats vs Dogs – Updated Version</h1>
+          <h1>Cats vs Dogs Voting Platform</h1>
           <h2>Pick your <em>side.</em></h2>
 
           <p>
