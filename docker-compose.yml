@@ -1,0 +1,40 @@
+services:
+  app:
+    image: hypergemini/cats-vs-dogs:v4
+    container_name: cats-dogs-app
+    ports:
+      - "3000:3000"
+    environment:
+      APP_ENV: production
+      MONGO_URL: mongodb://mongo:27017/voting
+    depends_on:
+      mongo:
+        condition: service_healthy
+    networks:
+      - voting-network
+    restart: unless-stopped
+
+  mongo:
+    image: mongo:7
+    container_name: cats-dogs-mongo
+    volumes:
+      - mongo-data:/data/db
+    networks:
+      - voting-network
+    healthcheck:
+      test:
+        - CMD
+        - mongosh
+        - --eval
+        - "db.adminCommand('ping')"
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+networks:
+  voting-network:
+    driver: bridge
+
+volumes:
+  mongo-data:
